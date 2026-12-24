@@ -79,7 +79,8 @@ export default function FieldMapCanvas(props: FieldMapCanvasProps) {
       map.addSource("places", { type: "geojson", data: placeData });
       map.addLayer({ id: "routes-casing", type: "line", source: "routes", layout: line, paint: { "line-color": color("--background"), "line-width": 6, "line-opacity": 0.7 } });
       map.addLayer({ id: "routes", type: "line", source: "routes", layout: line, paint: { "line-color": color("--success"), "line-width": 3 } });
-      map.addLayer({ id: "routes-selected", type: "line", source: "routes", layout: line, paint: { "line-color": color("--foreground"), "line-width": 5 } });
+      map.addLayer({ id: "routes-selected-casing", type: "line", source: "routes", layout: line, paint: { "line-color": color("--foreground"), "line-width": 9 } });
+      map.addLayer({ id: "routes-selected", type: "line", source: "routes", layout: line, paint: { "line-color": color("--primary"), "line-width": 5 } });
       // A wide invisible line, so a thin route is easy to click or tap.
       map.addLayer({ id: "routes-hit", type: "line", source: "routes", layout: line, paint: { "line-color": color("--foreground"), "line-width": 18, "line-opacity": 0 } });
       map.addLayer({
@@ -97,11 +98,12 @@ export default function FieldMapCanvas(props: FieldMapCanvasProps) {
         id: "places-selected",
         type: "circle",
         source: "places",
-        paint: { "circle-radius": 11, "circle-opacity": 0, "circle-stroke-color": color("--foreground"), "circle-stroke-width": 3 },
+        paint: { "circle-radius": 11, "circle-opacity": 0, "circle-stroke-color": color("--primary"), "circle-stroke-width": 4 },
       });
     }
-    map.setFilter("routes-selected", ["==", ["get", "id"], id]);
-    map.setFilter("places-selected", ["==", ["get", "id"], id]);
+    for (const layer of ["routes-selected-casing", "routes-selected", "places-selected"]) {
+      map.setFilter(layer, ["==", ["get", "id"], id]);
+    }
   };
 
   const frame = (animate: boolean) => {
