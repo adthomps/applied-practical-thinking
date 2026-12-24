@@ -3,11 +3,10 @@ import { Camera, CheckCircle2, Eye, Plane, Route } from "lucide-react";
 import { AptCard, AptTag, ContentFilters, FilterConfig, SectionIntro, SelectedFilters } from "@/components/apt";
 import { GalleryTabs } from "@/components/apt/gallery/GalleryTabs";
 import { GalleryCard } from "@/components/apt/gallery/GalleryCard";
-import { MapCard } from "@/components/apt/gallery/MapCard";
+import { FieldMap } from "@/components/apt/gallery/FieldMap";
 import {
   galleryCategories,
   galleryItems,
-  mapItems,
   type GalleryCategory,
 } from "@/data/gallery";
 
@@ -153,11 +152,7 @@ export default function PortfolioVisualGallery() {
         </AptCard>
 
         {isMapTab ? (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {mapItems.map((item) => (
-              <MapCard key={item.id} item={item} />
-            ))}
-          </div>
+          <FieldMap />
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => (
