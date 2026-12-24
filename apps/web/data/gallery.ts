@@ -10,17 +10,9 @@ export interface GalleryItem {
   description: string;
   coverImage: string;
   externalUrl: string;
-  platform: "flickr" | "youtube" | "google-maps";
+  platform: "flickr" | "youtube";
   date?: string;
   embedUrl?: string;
-}
-
-export interface MapItem {
-  id: string;
-  title: string;
-  description: string;
-  embedUrl: string;
-  externalUrl: string;
 }
 
 export const galleryCategories = [
@@ -148,22 +140,5 @@ export const galleryItems: GalleryItem[] = [
     externalUrl: "https://www.flickr.com/photos/adam-p-thompson/albums/72177720316803032/",
     platform: "flickr",
     date: "Summer 2024",
-  },
-];
-
-export const mapItems: MapItem[] = [
-  {
-    id: "drone-flight-spots",
-    title: "Interactive map of aerial photography locations",
-    description: "Interactive map of aerial photography locations",
-    embedUrl: "https://www.google.com/maps/d/embed?mid=1GU0TR2IwUfYCdSQaNiIAI82th4aBxpc&hl=en&femb=1&ll=33.64778361293961%2C-116.31455965&z=13",
-    externalUrl: "https://www.google.com/maps/d/viewer?mid=1GU0TR2IwUfYCdSQaNiIAI82th4aBxpc&hl=en&femb=1&ll=33.64778361293961%2C-116.31455965&z=13",
-  },
-  {
-    id: "hiking-trails",
-    title: "Hiking Trails",
-    description: "Photography trails and locations",
-    embedUrl: "https://www.google.com/maps/d/embed?mid=1LBDq-vmQ6mKccxuUfRVqyDYSqHevRgk&femb=1&ll=33.65029064420975%2C-116.32070500000002&z=13",
-    externalUrl: "https://www.google.com/maps/d/viewer?mid=1LBDq-vmQ6mKccxuUfRVqyDYSqHevRgk&femb=1&ll=33.65029064420975%2C-116.32070500000002&z=13",
   },
 ];

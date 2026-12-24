@@ -601,3 +601,29 @@ One source with generated outputs removes hand-copying and the drift it caused. 
 - `pnpm run check:design` runs `.apt/design/bin/apt-design-check.mjs` (contrast, drift, lint) and `token-drift-check`. The latter now only keeps the published static copies identical to `.apt/design/tokens/`; use `--fix` to update them. The check runs in `check` and in the worker workflow.
 - `test/apt-contrast-contract.test.ts` also pins the contrast page's catalogue to the generated dark tokens.
 - `theme/aptTokens.ts` and `packages/config` hold utility class names, not token values, so they stay.
+
+---
+
+### [APT-020] Visual Gallery Draws Its Own Field Map
+
+**Date:** 2026-12-23
+**Author:** Adam Thompson
+**Status:** Proposed
+
+**Context:**
+The Maps tab embedded two Google My Maps frames. They did not match the site's design, could not link to photos or trips, and showed places not meant for the public.
+
+**Decision:**
+The site draws one map with MapLibre from `apps/web/data/fieldMap.ts`. Backgrounds come from OpenFreeMap (dark) and USGS The National Map (satellite and topographic).
+
+**Rationale:**
+Routes and places become content the site owns, and trips exported from APT Media Manager can be added to the same map later. Neither background service needs an account or key.
+
+**Alternatives Considered:**
+1. Keep the Google frames - rejected: no control over design, content or privacy.
+2. Host map files on Cloudflare R2 - deferred: more setup, and only needed if OpenFreeMap becomes unreliable.
+
+**Consequences:**
+- Positive: one map in the APT design, with every route and spot also listed as text.
+- Negative: the map code is about 290 KB compressed, so it loads only when the Maps tab is opened. The satellite and topographic views cover the United States only. OpenFreeMap has no uptime guarantee; routes still show if a background fails.
+- This repository is public. Routes from home, unvisited places and wildlife sightings stay out of the data, and recorded hikes have their first and last 200 m removed.
