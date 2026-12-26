@@ -1,17 +1,17 @@
 import { useState, useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
 import { Camera, CheckCircle2, Eye, Plane, Route } from "lucide-react";
 import { AptCard, AptTag, ContentFilters, FilterConfig, SectionIntro, SelectedFilters } from "@/components/apt";
 import { GalleryTabs } from "@/components/apt/gallery/GalleryTabs";
 import { GalleryCard } from "@/components/apt/gallery/GalleryCard";
 import { FieldMap } from "@/components/apt/gallery/FieldMap";
 import { TripList } from "@/components/apt/gallery/TripList";
+import { trips } from "@/data/trips";
+import { useSearchParams } from "react-router-dom";
 import {
   galleryCategories,
   galleryItems,
   type GalleryCategory,
 } from "@/data/gallery";
-import { trips } from "@/data/trips";
 
 export default function PortfolioVisualGallery() {
   const [searchParams] = useSearchParams();
