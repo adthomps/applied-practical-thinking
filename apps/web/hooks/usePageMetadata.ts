@@ -16,7 +16,7 @@ const DEFAULT_DESCRIPTION = siteConfig.description;
 const DEFAULT_IMAGE = authorConfig.profileImage;
 let webpSupportPromise: Promise<boolean> | null = null;
 
-function buildDocumentTitle(title: string) {
+export function buildDocumentTitle(title: string) {
   if (!title || title === siteConfig.fullName) {
     return siteConfig.fullName;
   }
