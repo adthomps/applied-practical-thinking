@@ -51,16 +51,25 @@ function escapeXml(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-function buildEntries() {
-  const entries = new Map();
-  for (const route of STATIC_ROUTES) entries.set(route, null);
-
+/** Every published content page as { route, item }, first index first. */
+function contentPages() {
+  const pages = new Map();
   for (const [fileName, toRoute] of Object.entries(CONTENT_ROUTES)) {
     for (const item of readIndex(fileName)) {
       if (!item || !(item.id || item.slug)) continue;
       const route = toRoute(item);
-      if (!entries.has(route)) entries.set(route, toIsoDate(item.date || item.publishedAt));
+      if (!pages.has(route)) pages.set(route, item);
     }
+  }
+  return [...pages].map(([route, item]) => ({ route, item }));
+}
+
+function buildEntries() {
+  const entries = new Map();
+  for (const route of STATIC_ROUTES) entries.set(route, null);
+
+  for (const { route, item } of contentPages()) {
+    if (!entries.has(route)) entries.set(route, toIsoDate(item.date || item.publishedAt));
   }
 
   return entries;
@@ -80,4 +89,4 @@ if (require.main === module) {
   console.log(`Wrote ${entries.size} URLs to public/sitemap.xml`);
 }
 
-module.exports = { buildEntries, renderSitemap, STATIC_ROUTES };
+module.exports = { SITE_ORIGIN, contentPages, buildEntries, renderSitemap, STATIC_ROUTES };

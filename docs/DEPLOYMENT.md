@@ -121,6 +121,7 @@ Backend:
 ## Frontend Asset Consistency
 
 - Pages serves the SPA shell through [apps/web/public/_redirects](/c:/Users/sanch/Documents/Github/Applied%20Practical%20Thinking/applied-practical-thinking/apps/web/public/_redirects)
+- each page in the sitemap also gets its own HTML file from `scripts/build-page-heads.cjs`, so a shared link shows that page's title, description and picture; Pages serves `index.html` for every other address
 - cache rules live in [apps/web/public/_headers](/c:/Users/sanch/Documents/Github/Applied%20Practical%20Thinking/applied-practical-thinking/apps/web/public/_headers)
 - route HTML should revalidate quickly, while hashed files in `/assets/` stay immutable
 - if a deploy happens while someone is browsing, the frontend now retries lazy route chunks by forcing a one-time reload
