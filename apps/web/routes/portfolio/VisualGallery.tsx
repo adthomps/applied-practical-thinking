@@ -4,6 +4,9 @@ import { AptCard, AptTag, ContentFilters, FilterConfig, SectionIntro, SelectedFi
 import { GalleryTabs } from "@/components/apt/gallery/GalleryTabs";
 import { GalleryCard } from "@/components/apt/gallery/GalleryCard";
 import { FieldMap } from "@/components/apt/gallery/FieldMap";
+import { TripList } from "@/components/apt/gallery/TripList";
+import { trips } from "@/data/trips";
+import { useSearchParams } from "react-router-dom";
 import {
   galleryCategories,
   galleryItems,
@@ -11,7 +14,10 @@ import {
 } from "@/data/gallery";
 
 export default function PortfolioVisualGallery() {
-  const [activeTab, setActiveTab] = useState<GalleryCategory | "maps">("photography");
+  const [searchParams] = useSearchParams();
+  const [activeTab, setActiveTab] = useState<GalleryCategory | "maps">(
+    galleryCategories.find((category) => category.id === searchParams.get("tab"))?.id ?? "photography",
+  );
   const [selected, setSelected] = useState<SelectedFilters>({
     platforms: [],
   });
@@ -152,7 +158,10 @@ export default function PortfolioVisualGallery() {
         </AptCard>
 
         {isMapTab ? (
-          <FieldMap />
+          <div className="space-y-8">
+            <TripList trips={trips} />
+            <FieldMap />
+          </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => (

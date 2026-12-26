@@ -627,3 +627,28 @@ Routes and places become content the site owns, and trips exported from APT Medi
 - Positive: one map in the APT design, with every route and spot also listed as text.
 - Negative: the map code is about 290 KB compressed, so it loads only when the Maps tab is opened. The satellite and topographic views cover the United States only. OpenFreeMap has no uptime guarantee; routes still show if a background fails.
 - This repository is public. Routes from home, unvisited places and wildlife sightings stay out of the data, and recorded hikes have their first and last 200 m removed.
+
+---
+
+### [APT-021] Trips Are Published From Exported Folders
+
+**Date:** 2026-12-26
+**Author:** Adam Thompson
+**Status:** Proposed
+
+**Context:**
+APT Media Manager can export a hike or flight as a folder with its route, photos and, later, videos. The Visual Gallery had no page to show one.
+
+**Decision:**
+An exported folder is copied into `apps/web/content/trips/`. `scripts/build-trips.cjs` checks it, publishes the files it lists and writes `data/trips-index.json`. Each trip gets a page at `/about/visual-gallery/trips/<folder name>` and a card on the Maps tab.
+
+**Rationale:**
+The folder is used unchanged, so adding a trip needs no code. The check runs in every build, because a photo that still holds its location would be public as soon as it is deployed.
+
+**Alternatives Considered:**
+1. Upload trips to Cloudflare R2 from the app - deferred: needs storage and a key, and the same `trip.json` works there later.
+2. Skip a trip with a problem and publish the rest - rejected: the trip would be missing with nothing to say why. The build stops instead, and the live site stays as it was.
+
+**Consequences:**
+- Positive: one map setup (`components/apt/gallery/galleryMap.ts`) serves the field map and the trip pages.
+- Negative: photos and videos are stored in this public repository, whose history keeps deleted trips. Files over 25 MiB cannot be published.

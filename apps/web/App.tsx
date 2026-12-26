@@ -35,6 +35,7 @@ const PortfolioDesignArchitecturePatternDetail = lazyWithRetry(() => import("./r
 const PortfolioContentStrategy = lazyWithRetry(() => import("./routes/portfolio/ContentStrategy"));
 const PortfolioReviewBundle = lazyWithRetry(() => import("./routes/portfolio/ReviewBundle"));
 const PortfolioVisualGallery = lazyWithRetry(() => import("./routes/portfolio/VisualGallery"));
+const TripDetail = lazyWithRetry(() => import("./routes/portfolio/TripDetail"));
 const DesignSupport = lazyWithRetry(() => import("./routes/DesignSupport"));
 const DesignKnowledgeEngine = lazyWithRetry(() => import("./routes/DesignKnowledgeEngine"));
 const DesignDocs = lazyWithRetry(() => import("./routes/DesignDocs"));
@@ -132,6 +133,7 @@ const App = () => (
 
               <Route path="/about" element={<About />} />
               <Route path="/about/visual-gallery" element={<PortfolioVisualGallery />} />
+              <Route path="/about/visual-gallery/trips/:slug" element={<TripDetail />} />
               <Route path="/assistant" element={<AssistantPage />} />
               <Route path="/design-playground" element={<DesignPlayground />} />
               <Route path="*" element={<NotFound />} />

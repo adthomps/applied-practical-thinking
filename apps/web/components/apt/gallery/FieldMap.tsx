@@ -3,7 +3,8 @@ import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { fieldPlaces, fieldRoutes, type FieldItem, type FieldMapLayer } from "@/data/fieldMap";
 import { isRoute, routeDate, routeStats, visibleItems } from "@/lib/fieldMap";
-import type { Basemap } from "./FieldMapCanvas";
+import { BasemapPicker } from "./BasemapPicker";
+import type { Basemap } from "./galleryMap";
 
 // The map library is large, so it loads only when the Maps tab is opened.
 const FieldMapCanvas = lazy(() => import("./FieldMapCanvas"));
@@ -12,12 +13,6 @@ const LAYERS: { id: FieldMapLayer; label: string; swatch: string }[] = [
   { id: "hike", label: "Hikes", swatch: "h-1 w-4 rounded-full bg-success" },
   { id: "flight", label: "Drone spots", swatch: "h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-5))]" },
   { id: "point", label: "Key points", swatch: "h-2.5 w-2.5 rounded-full bg-warning" },
-];
-
-const BASEMAPS: { id: Basemap; label: string }[] = [
-  { id: "dark", label: "Dark" },
-  { id: "satellite", label: "Satellite" },
-  { id: "topo", label: "Topographic" },
 ];
 
 const ITEMS: FieldItem[] = [...fieldRoutes, ...fieldPlaces];
@@ -84,23 +79,7 @@ export function FieldMap() {
             );
           })}
         </div>
-        <div role="group" aria-label="Map style" className="flex rounded-md border border-border bg-muted/40 p-1">
-          {BASEMAPS.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              aria-pressed={basemap === option.id}
-              onClick={() => setBasemap(option.id)}
-              className={cn(
-                "min-h-7 rounded px-3 text-sm font-medium transition-colors",
-                FOCUS,
-                basemap === option.id ? "bg-background text-foreground" : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {option.label}
-            </button>
-          ))}
-        </div>
+        <BasemapPicker value={basemap} onChange={setBasemap} />
       </div>
 
       <div className="grid lg:grid-cols-[minmax(0,1fr)_20rem]">
