@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const matter = require('gray-matter');
+const { buildTrips } = require('./build-trips.cjs');
 
 const CONTENT_TYPES = ['blog', 'guides', 'podcasts', 'design-reviews', 'case-studies', 'labs', 'demos', 'systems'];
 const NON_PUBLIC_CONTENT_STATUSES = new Set(['draft', 'hidden', 'private']);
@@ -640,6 +641,7 @@ function main() {
   publishDesignDocsFromManifest();
   publishValidationReports();
   copyVideosToPublic();
+  console.log(`Published ${buildTrips().length} trip(s) to public/content/trips`);
 }
 
 if (require.main === module) {
