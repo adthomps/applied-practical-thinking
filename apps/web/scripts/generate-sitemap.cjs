@@ -31,6 +31,7 @@ const CONTENT_ROUTES = {
   'blog-index.json': (item) => `/insights/${item.id}`,
   'guides-index.json': (item) => `/insights/${item.id}`,
   'podcasts-index.json': (item) => `/insights/${item.id}`,
+  'trips-index.json': (item) => `/about/visual-gallery/trips/${item.slug}`,
   'case-studies-index.json': (item) => `/insights/${item.id}`,
 };
 
