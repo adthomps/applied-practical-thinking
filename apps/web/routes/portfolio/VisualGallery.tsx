@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
-import { Camera, CheckCircle2, Eye, Plane, Route } from "lucide-react";
-import { AptCard, AptTag, ContentFilters, FilterConfig, SectionIntro, SelectedFilters } from "@/components/apt";
+import { Camera, CheckCircle2, ExternalLink, Eye, Plane, Route } from "lucide-react";
+import { AptButton, AptCard, AptTag, ContentFilters, FilterConfig, SectionIntro, SelectedFilters } from "@/components/apt";
 import { GalleryTabs } from "@/components/apt/gallery/GalleryTabs";
 import { GalleryCard } from "@/components/apt/gallery/GalleryCard";
 import { FieldMap } from "@/components/apt/gallery/FieldMap";
@@ -9,6 +9,7 @@ import {
   galleryItems,
   type GalleryCategory,
 } from "@/data/gallery";
+import { siteConfig } from "@/data/site";
 
 export default function PortfolioVisualGallery() {
   const [activeTab, setActiveTab] = useState<GalleryCategory | "maps">("photography");
@@ -135,6 +136,15 @@ export default function PortfolioVisualGallery() {
               </div>
               <p className="text-sm text-muted-foreground">{categoryPurpose[activeTab]}</p>
             </div>
+
+            {isMapTab && (
+              <AptButton variant="outline" className="shrink-0 self-start" asChild>
+                <a href={siteConfig.droneMapsUrl}>
+                  Explore 3D drone maps
+                  <ExternalLink aria-hidden className="ml-2 h-4 w-4" />
+                </a>
+              </AptButton>
+            )}
 
             {!isMapTab && (config.platforms?.length || config.topics?.length) ? (
               <div className="md:min-w-[280px]">
