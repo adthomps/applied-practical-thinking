@@ -123,4 +123,6 @@ Backend:
 - Pages serves the SPA shell through [apps/web/public/_redirects](/c:/Users/sanch/Documents/Github/Applied%20Practical%20Thinking/applied-practical-thinking/apps/web/public/_redirects)
 - cache rules live in [apps/web/public/_headers](/c:/Users/sanch/Documents/Github/Applied%20Practical%20Thinking/applied-practical-thinking/apps/web/public/_headers)
 - route HTML should revalidate quickly, while hashed files in `/assets/` stay immutable
+- Cloudflare joins the values when two rules set the same header, so a rule that replaces one from `/*` starts with `! Cache-Control`
+- `404.html` in `/assets/` makes a missing script a real 404; without it Pages answers with the site's HTML, which browsers would then keep for a year
 - if a deploy happens while someone is browsing, the frontend now retries lazy route chunks by forcing a one-time reload
