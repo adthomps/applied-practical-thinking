@@ -14,6 +14,8 @@ export const siteConfig = {
   // External links
   appliedGalleryUrl: "/about/visual-gallery",
   appliedGalleryLabel: "Applied Visual Gallery",
+  // Built and published from the APT Drone Mapping repository.
+  droneMapsUrl: "https://mapping.appliedpracticalthinking.com",
   
   // Primary Navigation
   // Plain labels lead; APT terms (Labs, Proof, Principles, Insights) stay on the children.
